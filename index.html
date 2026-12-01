@@ -496,5 +496,19 @@
     fetchFlights();
     setInterval(fetchFlights, REFRESH_MS);
   </script>
+  <script>
+    // Anonymous usage count for the dashboard at usage-tracker.ashish-05d.workers.dev
+    (function () {
+      if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+      try {
+        var id = localStorage.getItem('ut_id');
+        if (!id) localStorage.setItem('ut_id', (id = crypto.randomUUID()));
+        navigator.sendBeacon(
+          'https://usage-tracker.ashish-05d.workers.dev/event',
+          JSON.stringify({ app: 'flights-overhead', platform: 'web', device_id: id })
+        );
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>
